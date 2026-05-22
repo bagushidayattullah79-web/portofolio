@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Portfolio | Universitas Ngudi Waluyo</title>
+    <link rel="stylesheet" href="style.css">
+	<style>
+        .music-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+		
+        #musicBtn {
+            background-color: #007BFF;
+            color: #E2E8F0;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 100px;
+            cursor: pointer;
+            font-weight: bold;
+			box-shadow: 0 0 15px rgba(0, 123, 255, 0.7);
+			transition: all 0.3s ease;
+        }
+        #musicBtn:hover {
+            background-color: #0056b3;
+			box-shadow: 0 0 25px rgba(0, 123, 255, 1), 0 0 10px rgba(0, 123, 255, 0.5);
+			transform: scale(1.05);
+        }
+		/* Container utama untuk membatasi area teks */
+.running-text-container {
+    width: 100%;
+    overflow: hidden; /* Menyembunyikan teks yang keluar dari layar */
+    background: rgba(5, 12, 8, 0.85); /* Latar belakang gelap transparan */
+    border-top: 1px solid #00FF66; /* Garis tepi atas hijau elektrik */
+    border-bottom: 1px solid #00FF66; /* Garis tepi bawah hijau elektrik */
+    padding: 10px 0;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.2); /* Efek pendaran lampu halus */
+}
+
+/* Bagian teks yang akan bergerak */
+.running-text {
+    display: inline-block;
+    white-space: nowrap; /* Memaksa teks agar tetap satu baris panjang ke kanan */
+    font-family: 'Consolas', monospace; /* Font ala coding */
+    color: #00FF66; /* Warna teks hijau elektrik */
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 2px;
+    
+    /* Jalankan animasi bernama 'jalanTeks' selama 20 detik, bergerak konstan (linear), dan berulang terus */
+    animation: jalanTeks 20s linear infinite;
+}
+
+/* Otak animasi perpindahan teks dari kanan ke kiri layar */
+@keyframes jalanTeks {
+    0% {
+        transform: translateX(100%); /* Teks mulai dari luar layar sebelah kanan */
+    }
+    100% {
+        transform: translateX(-100%); /* Teks berakhir di luar layar sebelah kiri */
+    }
+}
+
+	</style>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+	<div class="music-container">
+    <audio id="myAudio" src="audio.mpeg" loop></audio>
+    <button id="musicBtn" onclick="toggleMusic()">
+        <i id="musicIcon" class="fas fa-play"></i> <span id="btnText">Putar Musik</span>
+    </button>
+</div>
+<script>
+    var audio = document.getElementById("myAudio");
+    var btn = document.getElementById("musicBtn");
+
+    function toggleMusic() {
+        if (audio.paused) {
+            audio.play();
+            btn.innerHTML = "Jeda Musik";
+            btn.style.backgroundColor = "#dc3545"; 
+        } else {
+            audio.pause();
+            btn.innerHTML = "Putar Musik";
+            btn.style.backgroundColor = "#007BFF"; 
+        }
+    }
+</script>
+	</body>
+	</html>
+
+    <header>
+        <nav>
+            <div class="logo-area">
+                <img src="imo.jpeg" alt="Imortal" class="nav-logo">
+                <span class="logo-text">Nxsmn<span class="red-text">.Tech</span></span>
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#projects">Proyek</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="profile-logo-container">
+                <img src="Bagus.jpeg" alt="Universitas Ngudi Waluyo" class="profile-logo">
+            </div>
+            <h1>Halo, Saya <span class="blue-text">Bagus</span> <span class="red-text">Hidayyattullah</span></h1>
+            <p class="subtitle">Tech Enthusiast & Student at Universitas Ngudi Waluyo</p>
+            <a href="#projects" class="btn">Jelajahi Proyek</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Tentang Saya</h2>
+        <p>Saya adalah seorang mahasiswa Universitas Ngudi Waluyo yang berfokus di bidang teknologi dan pengembangan web. Tertarik untuk mengeksplorasi kode, arsitektur perangkat lunak, dan menciptakan solusi digital yang inovatif, rapi, serta fungsional.</p>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Proyek Teknologi</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div class="tech-icon"></div>
+                <h3>Sistem Informasi Kampus</h3>
+                <p>Pengembangan konsep platform digital berbasis web untuk optimasi manajemen data mahasiswa.</p>
+            </div>
+            <div class="project-card">
+                <div class="tech-icon"></div>
+                <h3>Web Portofolio Responsif</h3>
+                <p>Desain web portofolio modern dengan tema dark-mode futuristik menggunakan HTML dan CSS.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Hubungi Saya</h2>
+        <p>Mari terhubung untuk kolaborasi proyek teknologi atau diskusi pemrograman.</p>
+        <div class="contact-box">
+            <p><strong>Email:</strong> bagushidayyattullah79@.unw.ac.id</p>
+            <p><strong>Lokasi:</strong> UNW, Ungaran, Indonesia</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Bagus Hidayyattullah | Universitas Ngudi Waluyo. All rights reserved.</p>
+    </footer>
+	
+
+</body>
+<div class="running-text-container">
+    <div class="running-text">
+        <span>🏁 SYSTEM STATUS: ONLINE // WELCOME TO MY PORTFOLIO // BAGUS HIDAYYATTULLAH — TEKNIK INFORMATIKA // LOADING ASSETS SUCCESSFULLY... OK 🏁</span>
+    </div>
+</div>
+	
+</html>
